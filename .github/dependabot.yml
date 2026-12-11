@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    target-branch: main
+    schedule:
+      interval: "weekly"
+    groups:
+      maven-deps:
+        patterns:
+          - "*"
+  - package-ecosystem: "npm"
+    directory: "/webclient/app"
+    target-branch: main
+    schedule:
+      interval: "weekly"
+    groups:
+      npm-deps:
+        patterns:
+          - "*"
+  - package-ecosystem: "docker"
+    directory: "/"
+    target-branch: main
+    schedule:
+      interval: "weekly"

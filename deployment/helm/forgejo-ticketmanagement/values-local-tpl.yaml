@@ -1,0 +1,27 @@
+app:
+  contextPath: "/forgejo-ticketmanagement"
+
+forgejo:
+  allowedInstances: "https://codeberg.org"
+
+auth:
+  enabled: true
+  keycloakRealmUrlInternal: http://internal-hostname/realms/forgejo-ticketmanagement
+  keycloakRealmUrlExternal: https://external-hostname/realms/forgejo-ticketmanagement
+  clientId: forgejo-ticketmanagement
+  clientSecret: forgejo-ticketmanagement # TODO get from secret
+
+database:
+  host: <<postgres-hostname>>
+  port: 5432
+  name: ticketmanagement
+  username: ticketmanagement
+  password: ticketmanagement
+
+ingress:
+  enabled: true
+  hosts:
+    - host: <<hostname>>
+      paths:
+        - path: /forgejo-ticketmanagement
+          pathType: ImplementationSpecific

@@ -1,0 +1,65 @@
+# Default values for forgejo-ticketmanagement.
+
+image:
+  repository: starwitorg/forgejo-ticketmanagement
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: ${project.version}
+
+nameOverride: ""
+fullnameOverride: "forgejo-ticketmanagement"
+
+app:
+  contextPath: ""
+
+forgejo:
+  # Comma separated list of Forgejo instances repositories may point to, e.g. "https://codeberg.org".
+  # Empty: every instance is allowed.
+  allowedInstances: ""
+
+auth:
+  enabled: true
+  keycloakRealmUrlInternal: http://internal-hostname/realms/forgejo-ticketmanagement
+  keycloakRealmUrlExternal: https://external-hostname/realms/forgejo-ticketmanagement
+  clientId: forgejo-ticketmanagement
+  clientSecret: forgejo-ticketmanagement # TODO get from secret
+  # Map role names from Keycloak to the internal roles admin, user, reader.
+  # Unmapped role names are passed through unchanged.
+  rolemapping:
+    admin: ticketmanagement_admin
+    user: ticketmanagement_user
+    reader: ticketmanagement_reader
+
+# Database configuration - an existing PostgreSQL (17) instance is required
+database:
+  # Hostname of the PostgreSQL server (required)
+  host: "forgejo-ticketmanagement-db"
+  port: 5432
+  name: ticketmanagement
+  username: ticketmanagement
+  password: ticketmanagement
+
+# extraEnv: |
+#   - name: LOGGING_LEVEL_ROOT
+#     value: DEBUG
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+podAnnotations: {}
+
+podSecurityContext: {}
+
+securityContext: {}
+
+resources:
+  limits:
+    memory: "768Mi"

@@ -1,0 +1,9 @@
+apiVersion: v2
+name: forgejo-ticketmanagement-chart
+description: Ticket overview for Forgejo / Codeberg repositories
+
+type: application
+
+version: ${project.version}
+
+appVersion: "${project.version}"
