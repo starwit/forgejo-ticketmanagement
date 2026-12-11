@@ -6,16 +6,16 @@
   "dependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@mui/icons-material": "9.4.0",
-    "@mui/material": "9.4.0",
-    "axios": "1.20.0",
-    "i18next": "26.4.2",
-    "i18next-browser-languagedetector": "8.2.1",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "react-i18next": "17.0.13",
-    "react-router-dom": "7.18.3",
-    "react-toastify": "11.1.0"
+    "@mui/icons-material": "9.6.0",
+    "@mui/material": "9.6.0",
+    "axios": "1.22.0",
+    "i18next": "27.2.11",
+    "i18next-browser-languagedetector": "8.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
+    "react-router-dom": "7.18.7",
+    "react-toastify": "11.2.0"
   },
   "scripts": {
     "start": "vite --force",
@@ -24,11 +24,11 @@
     "test": "node --test src/app/features/tickets/ticketLogic.test.js"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "6.1.1",
-    "eslint": "9.39.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.16.0",
     "eslint-config-google": "0.14.0",
     "eslint-plugin-react": "7.37.5",
     "prop-types": "15.8.1",
-    "vite": "8.2.2"
+    "vite": "8.4.2"
   }
 }
